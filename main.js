@@ -234,9 +234,9 @@
   });
 
   /* Pink Friday pop-up (Tierra, 11/21 "Website Add"): shows once per visit on
-     any page, until the end of Nov 30 2026 Eastern. Copy is hers, verbatim. */
+     any page, through Nov 29 2026 Eastern (Giving Tuesday pop-up takes Nov 30-Dec 1). Copy is hers, verbatim. */
   (function () {
-    if (Date.now() >= Date.parse('2026-12-01T00:00:00-05:00')) return;
+    if (Date.now() >= Date.parse('2026-11-30T00:00:00-05:00')) return;
     try { if (sessionStorage.getItem('taf-pinkfri-seen') === '1') return; } catch (e) {}
     var wish = 'https://www.amazon.com/registries/gl/guest-view/25I8TWD1GPICF';
     var wrap = document.createElement('div');
