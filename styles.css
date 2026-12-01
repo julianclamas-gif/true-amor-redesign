@@ -1063,4 +1063,16 @@
     .promo-body { max-height: none; padding: 1.3rem 1.2rem 1.2rem; }
     .promo-body h2 { font-size: 1.2rem; margin-right: 0; }
   }
+  /* wide graphic (Giving Tuesday): image on top, text + button below */
+  .promo-card.is-wide { grid-template-columns: 1fr; grid-template-rows: auto auto; width: min(760px, 100%); max-height: 92vh; max-height: 92dvh; overflow-y: auto; }
+  .promo-card.is-wide .promo-art { height: auto; aspect-ratio: 1600 / 901; background: #fff; }
+  .promo-card.is-wide .promo-body { max-height: none; overflow: visible; padding: 1.2rem 1.6rem 1.4rem; text-align: center; }
+  .promo-card.is-wide .promo-body h2 { margin: 0 0 .6rem; font-size: 1.3rem; }
+  .promo-card.is-wide .promo-cta { position: static; box-shadow: none; max-width: 340px; margin: .4rem auto .8rem; }
+  @media (max-width: 720px) {
+    .promo-card.is-wide .promo-art { height: auto; }
+    .promo-card.is-wide .promo-body { padding: 1rem 1.1rem 1.1rem; }
+    .promo-card.is-wide .promo-body h2 { font-size: 1.1rem; }
+    .promo-card.is-wide .promo-body p { font-size: .9rem; }
+  }
   @media (prefers-reduced-motion: reduce) { .promo-pop, .promo-card { transition: none; } }

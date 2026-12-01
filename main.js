@@ -282,6 +282,53 @@
     setTimeout(open, reduced ? 0 : 900);
   })();
 
+  /* Giving Tuesday pop-up (Tierra, 11/23 + 11/25 "Website Add"): her graphic
+     carries the campaign message; the text below repeats it so it reads on
+     phones. "Donate Today" goes to the donate page (her ask). Shows once per
+     visit, Nov 30 - Dec 1 2026 Eastern. */
+  (function () {
+    var now = Date.now();
+    if (now < Date.parse('2026-11-30T00:00:00-05:00') || now >= Date.parse('2026-12-02T00:00:00-05:00')) {
+      if (!/[?&]givingtuesday\b/.test(location.search)) return;
+    }
+    try { if (sessionStorage.getItem('taf-gt-seen') === '1') return; } catch (e) {}
+    var wrap = document.createElement('div');
+    wrap.className = 'promo-pop';
+    wrap.innerHTML =
+      '<div class="promo-card is-wide" role="dialog" aria-modal="true" aria-labelledby="gt-title">' +
+        '<button type="button" class="promo-x" aria-label="Close">&times;</button>' +
+        '<a class="promo-art" href="/donate">' +
+          '<img src="/img/giving-tuesday-2026.jpg" width="1600" height="901" alt="Giving Tuesday, Dec 1st. True Amor Foundation: Donate Today. #ForeverTrueAmor">' +
+        '</a>' +
+        '<div class="promo-body">' +
+          '<h2 id="gt-title">This Giving Tuesday, give with your heart to protect theirs!</h2>' +
+          '<p>Your generosity helps us provide lifesaving pediatric cardiac screenings, support families, and advance our mission to ensure no child suffers or loses their life to an undetected or untreated heart condition.</p>' +
+          '<a class="btn btn-primary promo-cta" href="/donate">Donate Today 🩷</a>' +
+          '<p class="promo-tags">#ForeverTrueAmor</p>' +
+        '</div>' +
+      '</div>';
+    var lastFocus = null;
+    function close() {
+      wrap.classList.remove('open');
+      document.documentElement.classList.remove('promo-lock');
+      document.removeEventListener('keydown', onKey);
+      setTimeout(function () { wrap.remove(); }, 250);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
+    wrap.querySelector('.promo-x').addEventListener('click', close);
+    function open() {
+      try { sessionStorage.setItem('taf-gt-seen', '1'); } catch (e) {}
+      lastFocus = document.activeElement;
+      document.body.appendChild(wrap);
+      document.documentElement.classList.add('promo-lock');
+      document.addEventListener('keydown', onKey);
+      requestAnimationFrame(function () { wrap.classList.add('open'); wrap.querySelector('.promo-x').focus({ preventScroll: true }); });
+    }
+    setTimeout(open, reduced ? 0 : 900);
+  })();
+
   /* site music — every page. Browsers require a user gesture before sound can
      start: we try autoplay, fall back to the first tap/click/key, and float a
      ♪ button so visitors can pause it. The track resumes where it left off as
