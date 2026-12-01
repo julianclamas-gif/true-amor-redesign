@@ -282,6 +282,52 @@
     setTimeout(open, reduced ? 0 : 900);
   })();
 
+  /* SEASONAL · December 2026: gentle snow over the home hero (remove in January). */
+  (function () {
+    var cv = document.querySelector('.hero-snow');
+    if (!cv || reduced || !cv.getContext) return;
+    var ctx = cv.getContext('2d'), w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), flakes = [];
+    var colors = ['#ffffff', '#ffffff', '#ffffff', '#F9C6D4', '#F3A3BB'];
+    function size() {
+      w = cv.clientWidth; h = cv.clientHeight;
+      cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function make(y) {
+      var heart = Math.random() < .12;
+      return { x: Math.random() * w, y: y == null ? Math.random() * h : y, r: heart ? 5 + Math.random() * 3 : 1.4 + Math.random() * 2.6,
+        s: .35 + Math.random() * .7, d: Math.random() * Math.PI * 2, heart: heart,
+        c: heart ? '#F3A3BB' : colors[Math.floor(Math.random() * colors.length)], a: .55 + Math.random() * .4 };
+    }
+    function heartPath(x, y, r) {
+      ctx.beginPath(); ctx.moveTo(x, y + r * .35);
+      ctx.bezierCurveTo(x - r * 1.1, y - r * .5, x - r * .45, y - r * 1.15, x, y - r * .45);
+      ctx.bezierCurveTo(x + r * .45, y - r * 1.15, x + r * 1.1, y - r * .5, x, y + r * .35);
+      ctx.fill();
+    }
+    size();
+    var n = Math.round(Math.min(70, Math.max(28, w / 22)));
+    for (var i = 0; i < n; i++) flakes.push(make());
+    window.addEventListener('resize', size);
+    var visible = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(cv);
+    function tick() {
+      if (visible && !document.hidden) {
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < flakes.length; i++) {
+          var f = flakes[i];
+          f.y += f.s; f.d += .012; f.x += Math.sin(f.d) * .35;
+          if (f.y - f.r > h) flakes[i] = f = make(-10);
+          ctx.globalAlpha = f.a; ctx.fillStyle = f.c;
+          ctx.shadowColor = 'rgba(217,105,138,.35)'; ctx.shadowBlur = 3;
+          if (f.heart) heartPath(f.x, f.y, f.r);
+          else { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill(); }
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+
   /* Giving Tuesday pop-up (Tierra, 11/23 + 11/25 "Website Add"): her graphic
      carries the campaign message; the text below repeats it so it reads on
      phones. "Donate Today" goes to the donate page (her ask). Shows once per
