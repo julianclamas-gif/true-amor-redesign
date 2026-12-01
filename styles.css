@@ -1101,5 +1101,6 @@
     background: radial-gradient(ellipse at 50% 0, transparent 0 9px, rgba(101,188,123,.55) 9.6px 10.6px, transparent 11.2px) 0 -6px / 14px 12px repeat-x;
   }
   @keyframes xmas-twinkle { from { opacity: .7; } to { opacity: 1; } }
+  .teaser-headline { white-space: nowrap; font-size: clamp(1.6rem, 2.2vw, 2.1rem); }
   .hero-snow { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
   @media (prefers-reduced-motion: reduce) { header.site::after { animation: none; } .hero-snow { display: none; } }
